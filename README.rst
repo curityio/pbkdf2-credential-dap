@@ -7,9 +7,11 @@ PBKDF2 Credential Data Access Provider Plugin
 .. image:: https://img.shields.io/badge/availability-source-blue
     :target: https://curity.io/resources/code-examples/status/
 
-This repository contains a demo code for a Data Access Provider (DAP) plugin for the Curity Identity Server. Note the Curity Identity Server supports PBKDF2 hashing and the purpose of this plugin is to show how a DAP can be used to implement custom credential validation.
+This repository contains code for a demo Data Access Provider (DAP) plugin for the Curity Identity Server. Note the Curity Identity Server supports PBKDF2 hashing and the purpose of this plugin is to show how you can use a DAP to implement custom credential validation. You can find this approach useful also when you need to implement more complex credential management. For example, to store the credential in multiple data sources.
 
-This DAP should be configured in addition to a full-featured DAP, that can fetch the hashed password from the database. Any credential managers that should work with this DAP should be configured to use ``plaintext`` (see below), so that the validation is left to this plugin.
+Since version 11.5.0 of the Curity Identity Server you can implement Password Transformer Plugins. Use a transformer plugin if you only need to transform the password value using a hashing algorithm not normally available in the Curity Identity Server. See the `Hardened Hashing Plugin <https://curity.io/resources/learn/hardened-hashing-plugin/>`_ tutorial for an example.
+
+You should configure this DAP in addition to a full-featured DAP, that can fetch the hashed password from the database. You should configure all credential managers that will use this DAP with the ``plaintext`` setting (see below), so that the plugin takes care of the validation.
 
 Building the Plugin
 ~~~~~~~~~~~~~~~~~~~
